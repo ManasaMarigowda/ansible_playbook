@@ -1,0 +1,43 @@
+---
+# tasks file for tomcat
+- name: Install_Java
+  apt:
+    name: "{{ java_package }}"
+    state: present
+    update_cache: yes
+
+- name: Create_Tomcat_directory
+  file:
+    path: "{{ tomcat_dir }}"
+    state: directory
+
+- name: Download_Tomcat_10
+  get_url:
+    url: https://archive.apache.org/dist/tomcat/tomcat-10/v{{ tomcat_version }}/bin/apache-tomcat-{{ tomcat_version }}.tar.gz
+    dest: /tmp/tomcat.tar.gz
+
+- name: Extract_Tomcat
+  unarchive:
+    src: /tmp/tomcat.tar.gz
+    dest: "{{ tomcat_dir }}"
+    remote_src: yes
+    extra_opts: [--strip-components=1]
+
+- name: Create_Tomcat_systemd_service
+  copy:
+    dest: /etc/systemd/system/tomcat.service
+    content: |
+      [Unit]
+      Description=Apache_Tomcat 10
+      After=network.target
+
+      [Service]
+      Type=forking
+      ExecStart={{ tomcat_dir }}/bin/startup.sh
+      ExecStop={{ tomcat_dir }}/bin/shutdown.sh
+
+      [Install]
+      WantedBy=multi-user.target
+  notify:
+    - Reload systemd
+    - Restart Tomcat
