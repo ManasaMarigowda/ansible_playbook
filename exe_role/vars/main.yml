@@ -1,0 +1,5 @@
+---
+# vars file for exe_role
+name: manasa
+domain: dev
+ansible_hostname: ip-172-31-11-81

@@ -1,0 +1,11 @@
+---
+# tasks file for exe_role
+- name: copying_static
+  copy:
+    src: f1.txt
+    dest: /home/ubuntu/
+- name: copying_dynamic
+  template:
+    src: templates/f1.j2
+    dest: /home/ubuntu/
+  notify: show_msg

@@ -1,0 +1,5 @@
+---
+# defaults file for exe_role
+name: Manasa_Marigowda
+domain1: QA
+ansible_hostname: ip-172-31-11-81
